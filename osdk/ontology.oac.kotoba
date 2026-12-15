@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-assoc-0150-usa-afbf
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.mixedfarmingindustryrulecatalog.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-assoc-0150-usa-afbf")
+  (:iri-base "https://itonami.cloud/ns/mixed-farming-industry-rule-catalog#")
+
+  (class :mixed-farming-industry-rule-catalog/IndustryRuleStatement
+    (:extends [:kotoba/Resource])
+    (:implements [:mixed-farming-industry-rule-catalog/DomainGovernedArtifact])
+    (:primary-key :mixed-farming-industry-rule-catalog/entityId)
+    (:required [:mixed-farming-industry-rule-catalog/entityId :mixed-farming-industry-rule-catalog/ruleCode :mixed-farming-industry-rule-catalog/statementText :mixed-farming-industry-rule-catalog/effectiveDate :mixed-farming-industry-rule-catalog/revisionCount :mixed-farming-industry-rule-catalog/isEnforceable])
+    (:invariant "every IndustryRuleStatement with isEnforceable=true must have at least one linked PolicyCommittee via committeeRuleOversight")
+    (:meaning "Enforces that an IndustryRuleStatement cannot transition to effective status without at least one PolicyCommittee oversight link."))
+
+  (class :mixed-farming-industry-rule-catalog/SubAssociation
+    (:extends [:kotoba/Resource])
+    (:implements [:mixed-farming-industry-rule-catalog/DomainGovernedArtifact])
+    (:primary-key :mixed-farming-industry-rule-catalog/entityId)
+    (:required [:mixed-farming-industry-rule-catalog/entityId :mixed-farming-industry-rule-catalog/associationName :mixed-farming-industry-rule-catalog/foundingYear :mixed-farming-industry-rule-catalog/memberCount :mixed-farming-industry-rule-catalog/primaryCommodity :mixed-farming-industry-rule-catalog/isActive])
+    (:invariant "once isImmutable=true on an AuditLedgerEntry, no subsequent mutation of eventTimestamp, actorIdentifier, or eventDigest is permitted")
+    (:meaning "Guarantees that sealed audit ledger entries cannot be modified or deleted."))
+
+  (class :mixed-farming-industry-rule-catalog/ComplianceFact
+    (:extends [:kotoba/Resource])
+    (:implements [:mixed-farming-industry-rule-catalog/DomainGovernedArtifact])
+    (:primary-key :mixed-farming-industry-rule-catalog/entityId)
+    (:required [:mixed-farming-industry-rule-catalog/entityId :mixed-farming-industry-rule-catalog/factHash :mixed-farming-industry-rule-catalog/verificationTimestamp :mixed-farming-industry-rule-catalog/complianceScore :mixed-farming-industry-rule-catalog/isVerified :mixed-farming-industry-rule-catalog/sourceAuthority])
+    (:invariant "isVerified=true on a ComplianceFact requires sourceAuthority to be a non-empty string matching a registered authority pattern")
+    (:meaning "Ensures compliance facts are only marked verified by authorized source authorities."))
+
+  (class :mixed-farming-industry-rule-catalog/PolicyCommittee
+    (:extends [:kotoba/Resource])
+    (:implements [:mixed-farming-industry-rule-catalog/DomainGovernedArtifact])
+    (:primary-key :mixed-farming-industry-rule-catalog/entityId)
+    (:required [:mixed-farming-industry-rule-catalog/entityId :mixed-farming-industry-rule-catalog/committeeName :mixed-farming-industry-rule-catalog/charteredDate :mixed-farming-industry-rule-catalog/seatCount :mixed-farming-industry-rule-catalog/quorumThreshold :mixed-farming-industry-rule-catalog/isChartered])
+    (:invariant "every active SubAssociation (isActive=true) must be linked to at least one IndustryRuleStatement via subAssociationAffiliation")
+    (:meaning "Maintains referential integrity between sub-associations and the rules they are subject to."))
+
+  (class :mixed-farming-industry-rule-catalog/AuditLedgerEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:mixed-farming-industry-rule-catalog/DomainGovernedArtifact])
+    (:primary-key :mixed-farming-industry-rule-catalog/entityId)
+    (:required [:mixed-farming-industry-rule-catalog/entityId :mixed-farming-industry-rule-catalog/ledgerSequence :mixed-farming-industry-rule-catalog/eventTimestamp :mixed-farming-industry-rule-catalog/actorIdentifier :mixed-farming-industry-rule-catalog/eventDigest :mixed-farming-industry-rule-catalog/isImmutable])
+    (:invariant "isPubliclyAccessible=true on a RegulatoryTransparencyRecord requires every linked AuditLedgerEntry to have isImmutable=true")
+    (:meaning "Ensures transparency records are only published after all referenced ledger entries are sealed."))
+
+  (class :mixed-farming-industry-rule-catalog/RegulatoryTransparencyRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:mixed-farming-industry-rule-catalog/DomainGovernedArtifact])
+    (:primary-key :mixed-farming-industry-rule-catalog/entityId)
+    (:required [:mixed-farming-industry-rule-catalog/entityId :mixed-farming-industry-rule-catalog/reportingPeriod :mixed-farming-industry-rule-catalog/disclosureCount :mixed-farming-industry-rule-catalog/publicationTimestamp :mixed-farming-industry-rule-catalog/complianceCostReductionPct :mixed-farming-industry-rule-catalog/isPubliclyAccessible])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A published record documenting the federation's regulatory transparency disclosures for a given reporting period."))
+
+  (relation :mixed-farming-industry-rule-catalog/subAssociationAffiliation
+    (:from :mixed-farming-industry-rule-catalog/SubAssociation)
+    (:to :mixed-farming-industry-rule-catalog/IndustryRuleStatement)
+    (:foreign-key :mixed-farming-industry-rule-catalog/entityId))
+
+  (relation :mixed-farming-industry-rule-catalog/ruleComplianceEvidence
+    (:from :mixed-farming-industry-rule-catalog/IndustryRuleStatement)
+    (:to :mixed-farming-industry-rule-catalog/ComplianceFact)
+    (:foreign-key :mixed-farming-industry-rule-catalog/entityId))
+
+  (relation :mixed-farming-industry-rule-catalog/committeeRuleOversight
+    (:from :mixed-farming-industry-rule-catalog/PolicyCommittee)
+    (:to :mixed-farming-industry-rule-catalog/IndustryRuleStatement)
+    (:foreign-key :mixed-farming-industry-rule-catalog/entityId))
+
+  (relation :mixed-farming-industry-rule-catalog/ledgerEventTrail
+    (:from :mixed-farming-industry-rule-catalog/AuditLedgerEntry)
+    (:to :mixed-farming-industry-rule-catalog/ComplianceFact)
+    (:foreign-key :mixed-farming-industry-rule-catalog/entityId))
+
+  (relation :mixed-farming-industry-rule-catalog/transparencyDisclosureLink
+    (:from :mixed-farming-industry-rule-catalog/RegulatoryTransparencyRecord)
+    (:to :mixed-farming-industry-rule-catalog/AuditLedgerEntry)
+    (:foreign-key :mixed-farming-industry-rule-catalog/entityId))
+
+  (action :mixed-farming-industry-rule-catalog/publish-industry-rule-statement
+    (:target :mixed-farming-industry-rule-catalog/IndustryRuleStatement)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Publishes a new or revised industry rule statement and records the event in the audit ledger."))
+
+  (action :mixed-farming-industry-rule-catalog/verify-compliance-fact
+    (:target :mixed-farming-industry-rule-catalog/ComplianceFact)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks a compliance fact as independently verified and updates the compliance score."))
+
+  (action :mixed-farming-industry-rule-catalog/charter-policy-committee
+    (:target :mixed-farming-industry-rule-catalog/PolicyCommittee)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Issues a new charter for a policy committee, setting seat count and quorum threshold."))
+
+  (action :mixed-farming-industry-rule-catalog/seal-audit-ledger-entry
+    (:target :mixed-farming-industry-rule-catalog/AuditLedgerEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Seals an audit ledger entry making it immutable and computing its event digest."))
+
+  (action :mixed-farming-industry-rule-catalog/publish-transparency-disclosure
+    (:target :mixed-farming-industry-rule-catalog/RegulatoryTransparencyRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Publishes a regulatory transparency record for a reporting period and marks it publicly accessible."))
+
+)
