@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { IndustryRuleStatement } from './IndustryRuleStatement.js';
+import type { Assoc0150UsaAfbfSchemeEntry } from './Assoc0150UsaAfbfSchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,38 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace PolicyCommittee {
+export namespace Assoc0150UsaAfbfReceipt {
   export type PropertyKeys =
-    | 'charteredDate'
-    | 'committeeName'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isChartered'
-    | 'quorumThreshold'
-    | 'seatCount'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly oversightedRules: IndustryRuleStatement.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Assoc0150UsaAfbfSchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CharteredDate'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly charteredDate: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'CommitteeName'
-     */
-    readonly committeeName: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -62,12 +58,6 @@ export namespace PolicyCommittee {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -80,21 +70,39 @@ export namespace PolicyCommittee {
     /**
      *   property status: active
      *
-     *   display name: 'IsChartered'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isChartered: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'QuorumThreshold'
+     *   display name: 'ReceiptId'
      */
-    readonly quorumThreshold: $PropType['double'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'SeatCount'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly seatCount: $PropType['integer'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RootCid'
+     */
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -107,38 +115,44 @@ export namespace PolicyCommittee {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<PolicyCommittee, PolicyCommittee.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Assoc0150UsaAfbfReceipt, Assoc0150UsaAfbfReceipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof PolicyCommittee.Props = keyof PolicyCommittee.Props,
-  > = $Osdk.Instance<PolicyCommittee, OPTIONS, K>;
+    K extends keyof Assoc0150UsaAfbfReceipt.Props = keyof Assoc0150UsaAfbfReceipt.Props,
+  > = $Osdk.Instance<Assoc0150UsaAfbfReceipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof PolicyCommittee.Props = keyof PolicyCommittee.Props,
+    K extends keyof Assoc0150UsaAfbfReceipt.Props = keyof Assoc0150UsaAfbfReceipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface PolicyCommittee extends $ObjectTypeDefinition {
+export interface Assoc0150UsaAfbfReceipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'PolicyCommittee';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Assoc0150UsaAfbfReceipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: PolicyCommittee.ObjectSet;
-    props: PolicyCommittee.Props;
-    linksType: PolicyCommittee.Links;
-    strictProps: PolicyCommittee.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'PolicyCommittee';
-    description: 'A standing committee within the federation responsible for reviewing, amending, or issuing industry rule statements.';
-    displayName: 'Policy Committee';
+    objectSet: Assoc0150UsaAfbfReceipt.ObjectSet;
+    props: Assoc0150UsaAfbfReceipt.Props;
+    linksType: Assoc0150UsaAfbfReceipt.Links;
+    strictProps: Assoc0150UsaAfbfReceipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Assoc0150UsaAfbfReceipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ASSOC-0150-USA-AFBF.';
+    displayName: 'ASSOC-0150-USA-AFBF Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,30 +160,24 @@ export interface PolicyCommittee extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      oversightedRules: $ObjectMetadata.Link<IndustryRuleStatement, true>;
+      schemeEntry: $ObjectMetadata.Link<Assoc0150UsaAfbfSchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CharteredDate'
+       *   display name: 'CanonicalTargetId'
        */
-      charteredDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'CommitteeName'
-       */
-      committeeName: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -185,12 +193,6 @@ export interface PolicyCommittee extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -203,21 +205,39 @@ export interface PolicyCommittee extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsChartered'
+       *   display name: 'OntologyVerificationState'
        */
-      isChartered: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'QuorumThreshold'
+       *   display name: 'ReceiptId'
        */
-      quorumThreshold: $PropertyDef<'double', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SeatCount'
+       *   display name: 'RepositoryAnchorId'
        */
-      seatCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RootCid'
+       */
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -230,22 +250,28 @@ export interface PolicyCommittee extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.PolicyCommittee';
+    rid: 'ri.Assoc0150UsaAfbfReceipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const PolicyCommittee = {
+export const Assoc0150UsaAfbfReceipt = {
   type: 'object',
-  apiName: 'PolicyCommittee',
+  apiName: 'Assoc0150UsaAfbfReceipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.PolicyCommittee',
+    rid: 'ri.Assoc0150UsaAfbfReceipt',
   },
-} satisfies PolicyCommittee & { internalDoNotUseMetadata: { rid: string } } as PolicyCommittee;
+} satisfies Assoc0150UsaAfbfReceipt & { internalDoNotUseMetadata: { rid: string } } as Assoc0150UsaAfbfReceipt;
